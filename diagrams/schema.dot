@@ -1,10 +1,35 @@
-digraph shop {
-  graph [rankdir=LR, bgcolor="#faf9f5", pad=.4, ranksep=1, dpi=160]
-  node [shape=record, style=filled, fillcolor="#004656", fontcolor=white, fontname="DejaVu Sans", margin="0.2,0.12"]
-  edge [color="#c63823", penwidth=2]
-  users [label="users|<id>id (PK)|full_name|email (unique)|password_hash|created_at"]
-  orders [label="orders|id (PK)|<u>user_id (FK)|<p>product_id (FK)|quantity|created_at"]
-  products [label="products|<id>id (PK)|name|category|description|price|available_sizes|stock|image_url|badge"]
-  users:id -> orders:u [dir=back]
-  orders:p -> products:id
+digraph schema {
+ graph [rankdir=LR, bgcolor="#FAF9F5", pad=.3, ranksep=.85, dpi=140]
+ node [shape=plain, fontname="DejaVu Sans", fontsize=11]
+ edge [color="#BC482F", penwidth=1.8, dir=both, arrowtail=teetee, arrowhead=crowodot]
+ users [label=<<TABLE BORDER="1" COLOR="#C3D6D4" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" BGCOLOR="white">
+<TR><TD COLSPAN="3" BGCOLOR="#004656"><FONT COLOR="white" POINT-SIZE="15"><B>users</B></FONT></TD></TR>
+<TR><TD PORT="left_id"><FONT COLOR="#A93F26"><B>PK</B></FONT></TD><TD ALIGN="LEFT" PORT="id">id</TD><TD ALIGN="RIGHT" PORT="right_id"><FONT COLOR="#466362">INTEGER</FONT></TD></TR>
+<TR><TD PORT="left_full_name"><FONT COLOR="#A93F26"><B> </B></FONT></TD><TD ALIGN="LEFT" PORT="full_name">full_name</TD><TD ALIGN="RIGHT"><FONT COLOR="#466362">TEXT</FONT></TD></TR>
+<TR><TD PORT="left_email"><FONT COLOR="#A93F26"><B>UQ</B></FONT></TD><TD ALIGN="LEFT" PORT="email">email</TD><TD ALIGN="RIGHT"><FONT COLOR="#466362">TEXT</FONT></TD></TR>
+<TR><TD PORT="left_password_hash"><FONT COLOR="#A93F26"><B> </B></FONT></TD><TD ALIGN="LEFT" PORT="password_hash">password_hash</TD><TD ALIGN="RIGHT"><FONT COLOR="#466362">TEXT</FONT></TD></TR>
+<TR><TD PORT="left_created_at"><FONT COLOR="#A93F26"><B> </B></FONT></TD><TD ALIGN="LEFT" PORT="created_at">created_at</TD><TD ALIGN="RIGHT"><FONT COLOR="#466362">TEXT</FONT></TD></TR>
+</TABLE>>]
+ orders [label=<<TABLE BORDER="1" COLOR="#C3D6D4" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" BGCOLOR="white">
+<TR><TD COLSPAN="3" BGCOLOR="#004656"><FONT COLOR="white" POINT-SIZE="15"><B>orders</B></FONT></TD></TR>
+<TR><TD PORT="left_id"><FONT COLOR="#A93F26"><B>PK</B></FONT></TD><TD ALIGN="LEFT" PORT="id">id</TD><TD ALIGN="RIGHT" PORT="right_id"><FONT COLOR="#466362">INTEGER</FONT></TD></TR>
+<TR><TD PORT="left_user_id"><FONT COLOR="#A93F26"><B>FK</B></FONT></TD><TD ALIGN="LEFT" PORT="user_id">user_id</TD><TD ALIGN="RIGHT"><FONT COLOR="#466362">INTEGER</FONT></TD></TR>
+<TR><TD PORT="left_product_id"><FONT COLOR="#A93F26"><B>FK</B></FONT></TD><TD ALIGN="LEFT" PORT="product_id">product_id</TD><TD ALIGN="RIGHT" PORT="right_product_id"><FONT COLOR="#466362">INTEGER</FONT></TD></TR>
+<TR><TD PORT="left_quantity"><FONT COLOR="#A93F26"><B> </B></FONT></TD><TD ALIGN="LEFT" PORT="quantity">quantity</TD><TD ALIGN="RIGHT"><FONT COLOR="#466362">INTEGER</FONT></TD></TR>
+<TR><TD PORT="left_created_at"><FONT COLOR="#A93F26"><B> </B></FONT></TD><TD ALIGN="LEFT" PORT="created_at">created_at</TD><TD ALIGN="RIGHT"><FONT COLOR="#466362">TEXT</FONT></TD></TR>
+</TABLE>>]
+ products [label=<<TABLE BORDER="1" COLOR="#C3D6D4" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" BGCOLOR="white">
+<TR><TD COLSPAN="3" BGCOLOR="#004656"><FONT COLOR="white" POINT-SIZE="15"><B>products</B></FONT></TD></TR>
+<TR><TD PORT="left_id"><FONT COLOR="#A93F26"><B>PK</B></FONT></TD><TD ALIGN="LEFT" PORT="id">id</TD><TD ALIGN="RIGHT" PORT="right_id"><FONT COLOR="#466362">INTEGER</FONT></TD></TR>
+<TR><TD PORT="left_name"><FONT COLOR="#A93F26"><B> </B></FONT></TD><TD ALIGN="LEFT" PORT="name">name</TD><TD ALIGN="RIGHT"><FONT COLOR="#466362">TEXT</FONT></TD></TR>
+<TR><TD PORT="left_category"><FONT COLOR="#A93F26"><B> </B></FONT></TD><TD ALIGN="LEFT" PORT="category">category</TD><TD ALIGN="RIGHT"><FONT COLOR="#466362">TEXT</FONT></TD></TR>
+<TR><TD PORT="left_description"><FONT COLOR="#A93F26"><B> </B></FONT></TD><TD ALIGN="LEFT" PORT="description">description</TD><TD ALIGN="RIGHT"><FONT COLOR="#466362">TEXT</FONT></TD></TR>
+<TR><TD PORT="left_price"><FONT COLOR="#A93F26"><B> </B></FONT></TD><TD ALIGN="LEFT" PORT="price">price</TD><TD ALIGN="RIGHT"><FONT COLOR="#466362">INTEGER</FONT></TD></TR>
+<TR><TD PORT="left_available_sizes"><FONT COLOR="#A93F26"><B> </B></FONT></TD><TD ALIGN="LEFT" PORT="available_sizes">available_sizes</TD><TD ALIGN="RIGHT"><FONT COLOR="#466362">TEXT</FONT></TD></TR>
+<TR><TD PORT="left_stock"><FONT COLOR="#A93F26"><B> </B></FONT></TD><TD ALIGN="LEFT" PORT="stock">stock</TD><TD ALIGN="RIGHT"><FONT COLOR="#466362">INTEGER</FONT></TD></TR>
+<TR><TD PORT="left_image_url"><FONT COLOR="#A93F26"><B> </B></FONT></TD><TD ALIGN="LEFT" PORT="image_url">image_url</TD><TD ALIGN="RIGHT"><FONT COLOR="#466362">TEXT</FONT></TD></TR>
+<TR><TD PORT="left_badge"><FONT COLOR="#A93F26"><B> </B></FONT></TD><TD ALIGN="LEFT" PORT="badge">badge</TD><TD ALIGN="RIGHT"><FONT COLOR="#466362">TEXT</FONT></TD></TR>
+</TABLE>>]
+ users -> orders [headport="left_user_id:w", tailport="right_id:e"]
+ orders -> products [tailport="right_product_id:e", headport="left_id:w", arrowtail=crowodot, arrowhead=teetee]
 }
