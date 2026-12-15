@@ -6,6 +6,12 @@ A responsive online clothing shop built for the Grade 10 ENG project. The projec
 
 See the [project checklist](docs/testing-checklist.md). Photos are served locally from `images/`. If upgrading, back up your old shop.db. The app initializes a fresh catalog in backend/shop.db. Existing users and orders stay in the original file.
 
+![Desktop storefront](images/desktop.jpg)
+
+[Mobile preview](images/mobile.jpg) · [Architecture](images/architecture.png) · [Database relationships](images/schema.png)
+
+The two local diagrams were rendered with Graphviz from the DOT files in `diagrams/`. The assignment also asks for separate screenshots from Excalidraw and dbdiagram.io.
+
 ## 1. My files
 
 | File | Part | What it does |

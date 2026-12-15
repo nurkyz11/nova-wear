@@ -1,0 +1,10 @@
+digraph shop {
+  graph [rankdir=LR, bgcolor="#faf9f5", pad=.4, ranksep=1, dpi=160]
+  node [shape=record, style=filled, fillcolor="#004656", fontcolor=white, fontname="DejaVu Sans", margin="0.2,0.12"]
+  edge [color="#c63823", penwidth=2]
+  users [label="users|<id>id (PK)|full_name|email (unique)|password_hash|created_at"]
+  orders [label="orders|id (PK)|<u>user_id (FK)|<p>product_id (FK)|quantity|created_at"]
+  products [label="products|<id>id (PK)|name|category|description|price|available_sizes|stock|image_url|badge"]
+  users:id -> orders:u [dir=back]
+  orders:p -> products:id
+}
