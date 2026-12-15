@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-import server
+from backend import server
 
 
 class ShopApiTests(unittest.TestCase):
@@ -28,7 +28,8 @@ class ShopApiTests(unittest.TestCase):
         )
 
     def test_homepage_and_product_list(self):
-        self.assertEqual(self.client.get("/").status_code, 200)
+        with self.client.get("/") as page:
+            self.assertEqual(page.status_code, 200)
         response = self.client.get("/api/products")
         self.assertEqual(response.status_code, 200)
         self.assertEqual(len(response.get_json()), 8)
@@ -99,6 +100,15 @@ class ShopApiTests(unittest.TestCase):
 
         self.assertEqual(order_count, 0)
         self.assertEqual(stock, 24)
+
+    def test_storefront_assets(self):
+        products = self.client.get("/api/products").get_json()
+        paths = ["/register.html", "/css/style.css", "/js/shop-api.js",
+                 "/images/campaign.jpg", "/images/story.jpg"]
+        for path in paths + [p["image_url"] for p in products]:
+            with self.subTest(path=path), self.client.get(path) as response:
+                self.assertEqual(response.status_code, 200)
+                self.assertTrue(response.data)
 
     def test_health_endpoint(self):
         response = self.client.get("/api/health")

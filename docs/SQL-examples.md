@@ -1,6 +1,6 @@
 # NOVA WEAR — SQL examples
 
-Run these statements in SQLite after `server.py` has initialized `shop.db`.
+Run these statements in SQLite after `backend/server.py` has initialized `backend/shop.db`.
 
 ## 1. Show all products
 
@@ -32,7 +32,7 @@ INSERT INTO users (full_name, email, password_hash)
 VALUES ('Aida Example', 'aida@example.com', 'demo_hash');
 ```
 
-For a real registration, use the website: `server.py` hashes the password before storing it.
+For a real registration, use the website: `backend/server.py` hashes the password before storing it.
 
 ## 5. Show all orders of user 1
 

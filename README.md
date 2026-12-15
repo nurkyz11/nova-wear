@@ -4,17 +4,25 @@
 
 A responsive online clothing shop built for the Grade 10 ENG project. The project uses HTML, CSS and JavaScript for the frontend, Python (Flask) for the backend, and SQLite for data storage.
 
+See the [project checklist](docs/testing-checklist.md). Photos are served locally from `images/`. If upgrading, back up your old shop.db. The app initializes a fresh catalog in backend/shop.db. Existing users and orders stay in the original file.
+
+![Desktop storefront](images/desktop.jpg)
+
+[Mobile preview](images/mobile.jpg) · [Architecture](images/architecture.png) · [Database relationships](images/schema.png)
+
+The two local diagrams were rendered with Graphviz from the DOT files in `diagrams/`. The assignment also asks for separate screenshots from Excalidraw and dbdiagram.io.
+
 ## 1. My files
 
 | File | Part | What it does |
 |---|---|---|
-| `index.html` | Frontend | Displays the clothing collection and shopping interface. |
-| `css/style.css` | Frontend | Styles the shop and makes it responsive on phones and computers. |
-| `js/shop-api.js` | Frontend | Loads products and sends registration and order requests to the API. |
-| `register.html` | Frontend | Provides the customer registration form. |
-| `server.py` | Backend | Runs the Flask API, validates requests and communicates with SQLite. |
-| `database.sql` | Database | Creates the three tables and inserts eight clothing products. |
-| `shop.db` | Database | Local SQLite database created when the server starts; it is not committed. |
+| `frontend/index.html` | Frontend | Displays the clothing collection and shopping interface. |
+| `frontend/css/style.css` | Frontend | Styles the shop and makes it responsive on phones and computers. |
+| `frontend/js/shop-api.js` | Frontend | Loads products and sends registration and order requests to the API. |
+| `frontend/register.html` | Frontend | Provides the customer registration form. |
+| `backend/server.py` | Backend | Runs the Flask API, validates requests and communicates with SQLite. |
+| `backend/database.sql` | Database | Creates the three tables and inserts eight clothing products. |
+| `backend/shop.db` | Database | Local SQLite database created when the server starts; it is not committed. |
 | `images/diagram.png` | Diagram | Excalidraw screenshot of the Frontend–Backend–Database flow. |
 | `images/database.png` | Database diagram | dbdiagram.io screenshot of the three related tables. |
 
@@ -22,9 +30,9 @@ A responsive online clothing shop built for the Grade 10 ENG project. The projec
 
 The architecture diagram must contain exactly three main boxes and four labelled arrows:
 
-- **Frontend** — `index.html`, `register.html`, `css/style.css`, `js/shop-api.js`
-- **Backend** — `server.py`
-- **Database** — `shop.db`, created using `database.sql`
+- **Frontend** — `frontend/index.html`, `frontend/register.html`, `frontend/css/style.css`, `frontend/js/shop-api.js`
+- **Backend** — `backend/server.py`
+- **Database** — `backend/shop.db`, created using `backend/database.sql`
 
 Arrow labels and directions:
 
@@ -35,7 +43,7 @@ Arrow labels and directions:
 
 **Screenshot:** `images/diagram.png` (add the actual Excalidraw export here).
 
-**My diagram in words:** The customer uses `index.html` or `register.html` in the Frontend. JavaScript in `js/shop-api.js` sends a request to `server.py`. The backend runs an SQL query in `shop.db`, receives rows from the database and sends a response back to the frontend.
+**My diagram in words:** The customer uses `frontend/index.html` or `frontend/register.html` in the Frontend. JavaScript in `frontend/js/shop-api.js` sends a request to `backend/server.py`. The backend runs an SQL query in `backend/shop.db`, receives rows from the database and sends a response back to the frontend.
 
 ## 3. Database
 
@@ -127,8 +135,8 @@ VALUES ('Aida Example', 'aida@example.com', 'demo_hash');
 ## How to run
 
 1. Install Python 3.
-2. Install dependencies: `python -m pip install -r requirements.txt`.
-3. Start the server: `python server.py`.
+2. Install dependencies: `python -m pip install -r backend/requirements.txt`.
+3. Start the server: `python backend/server.py`.
 4. Open `http://127.0.0.1:5000` in your browser.
 
 Run automated tests with `python -m unittest discover -s tests`.

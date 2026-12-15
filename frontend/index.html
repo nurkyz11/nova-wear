@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="NOVA WEAR — considered everyday clothing."
+    />
+    <title>NOVA WEAR — Everyday, elevated</title>
+
+    <link rel="stylesheet" href="/css/style.css" />
+    <script src="/js/shop-api.js" defer></script>
+  </head>
+  <body>
+    <div class="announcement">THE EVERYDAY EDIT &nbsp; + &nbsp; VOL. 01</div>
+    <header class="site-header">
+      <a class="wordmark" href="/">NOVA<span>WEAR</span><i>®</i></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#collection">Shop</a><a href="#story">Our story</a
+        ><a href="#footer">Info</a>
+      </nav>
+      <div class="header-actions">
+        <a class="account-link" href="/register.html">Account</a
+        ><button
+          class="cart-trigger"
+          id="cart-open"
+          aria-label="Open shopping bag"
+        >
+          Bag <span id="cart-count">0</span></button
+        ><button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">
+          ☰
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">THE NEW EVERYDAY · DROP 01</p>
+          <h1>Wear what<br /><em>moves you.</em></h1>
+          <p class="hero-description">
+            Thoughtful essentials. Easy layers. Pieces that feel like you, every
+            day.
+          </p>
+          <a class="button button-dark" href="#collection"
+            >Explore the collection
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+              <path
+                d="M2 14L14 2M3 2H14V13"
+                stroke="currentColor"
+                stroke-width="1.5"
+                fill="none"
+              /></svg
+          ></a>
+          <p class="hero-note">DESIGNED FOR REAL LIFE · NOVA WEAR</p>
+        </div>
+        <div class="hero-image">
+          <img
+            src="/images/campaign.jpg"
+            alt="Model in a red tee and sunglasses"
+          />
+        </div>
+      </section>
+
+      <section class="collection section-wrap" id="collection">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">CURATED FOR YOU</p>
+            <h2>The collection<span class="period">.</span></h2>
+          </div>
+          <p class="section-aside">
+            Everyday pieces, chosen<br />to work together.
+          </p>
+        </div>
+        <div class="filters" id="category-filters">
+          <button class="filter active" data-category="All">All pieces</button
+          ><button class="filter" data-category="Tops">Tops</button
+          ><button class="filter" data-category="Bottoms">Bottoms</button
+          ><button class="filter" data-category="Outerwear">Outerwear</button
+          ><button class="filter" data-category="Accessories">
+            Accessories
+          </button>
+        </div>
+        <p class="status-line" id="shop-status" role="status">
+          Loading the collection…
+        </p>
+        <div class="product-grid" id="product-grid"></div>
+      </section>
+      <section class="story" id="story">
+        <div class="story-image">
+          <img src="/images/story.jpg" alt="Minimal modern fashion editorial" />
+        </div>
+        <div class="story-copy">
+          <p class="eyebrow">A NOTE FROM NOVA</p>
+          <h2>Style should feel<br /><em>like yourself.</em></h2>
+          <p>
+            We believe a good wardrobe starts with pieces you reach for again
+            and again. NOVA WEAR brings together comfortable shapes, versatile
+            colours and details that make getting dressed feel simple.
+          </p>
+          <a href="#collection" class="text-link"
+            >Find your everyday pieces
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+              <path
+                d="M2 14L14 2M3 2H14V13"
+                stroke="currentColor"
+                stroke-width="1.5"
+                fill="none"
+              /></svg
+          ></a>
+        </div>
+      </section>
+    </main>
+    <footer id="footer">
+      <a class="wordmark footer-mark" href="/">NOVA<span>WEAR</span><i>®</i></a>
+      <p>Everyday, elevated.</p>
+      <div class="footer-bottom">
+        <span>© 2026 NOVA WEAR — STUDENT SHOP PROJECT</span
+        ><a href="/register.html">Create an account</a>
+      </div>
+    </footer>
+    <dialog class="cart-panel" id="cart-panel" aria-label="Shopping bag">
+      <div class="cart-head">
+        <h2>Your bag</h2>
+        <button id="cart-close" aria-label="Close bag">×</button>
+      </div>
+      <div id="cart-items" class="cart-items">
+        <p class="empty-cart">Your bag is waiting for something good.</p>
+      </div>
+      <div class="cart-bottom">
+        <div class="cart-total">
+          <span>Subtotal</span><strong id="cart-total">0 KGS</strong>
+        </div>
+        <form id="checkout">
+          <label
+            >Registered email<input
+              type="email"
+              id="order-email"
+              required /></label
+          ><button id="checkout-button" class="button button-dark full-button">
+            Place demo order
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+              <path
+                d="M2 14L14 2M3 2H14V13"
+                stroke="currentColor"
+                stroke-width="1.5"
+                fill="none"
+              />
+            </svg>
+          </button>
+          <p class="cart-hint">
+            <a href="/register.html">Create an account</a> · Your bag will be
+            saved.
+          </p>
+          <p id="order-status" role="status"></p>
+        </form>
+      </div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

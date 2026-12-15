@@ -4,14 +4,14 @@ Create this diagram at https://excalidraw.com/ and save the screenshot as `image
 
 Use exactly three boxes and four labelled arrows:
 
-1. **Frontend** — `index.html`, `register.html`, `css/style.css`, `js/shop-api.js`
-2. **Backend** — `server.py`
-3. **Database** — `shop.db`, created from `database.sql`
+1. **Frontend** — `frontend/index.html`, `frontend/register.html`, `frontend/css/style.css`, `frontend/js/shop-api.js`
+2. **Backend** — `backend/server.py`
+3. **Database** — `backend/shop.db`, created from `backend/database.sql`
 
 Arrow flow (make each arrow visible and label it exactly):
 
-- Frontend → Backend: **request** (HTTP request from `js/shop-api.js`)
-- Backend → Database: **SQL query** (SQLite query from `server.py`)
+- Frontend → Backend: **request** (HTTP request from `frontend/js/shop-api.js`)
+- Backend → Database: **SQL query** (SQLite query from `backend/server.py`)
 - Database → Backend: **rows** (matching product/user/order records)
 - Backend → Frontend: **response** (JSON response)
 

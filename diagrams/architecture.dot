@@ -1,0 +1,9 @@
+digraph shop {
+  graph [rankdir=LR, bgcolor="#faf9f5", pad=.4, ranksep=1, dpi=160]
+  node [shape=box, style="rounded,filled", fillcolor="#004656", fontcolor=white, fontname="DejaVu Sans", margin="0.3,0.24"]
+  edge [color="#c63823", fontname="DejaVu Sans", fontsize=12]
+  Frontend -> Backend [label="request"]
+  Backend -> Database [label="SQL query"]
+  Database -> Backend [label="rows"]
+  Backend -> Frontend [label="response"]
+}
