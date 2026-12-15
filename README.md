@@ -45,7 +45,7 @@ The database has exactly three main tables:
 - **users** stores registered customers and their password hashes.
 - **orders** stores which customer bought which product and the quantity.
 
-The `orders` table connects to `users` and `products) through foreign keys. Every table has a primary key. The database also has indexes for the two order links.
+The `orders` table connects to `users` and `products` through foreign keys. Every table has a primary key. The database also has indexes for the two order links.
 
 **Screenshot:** `images/database.png` (add the actual dbdiagram.io export here).
 
