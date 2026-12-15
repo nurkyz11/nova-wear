@@ -7,6 +7,7 @@ from flask import Flask, jsonify, request, send_from_directory
 from werkzeug.security import generate_password_hash
 
 BASE_DIR = Path(__file__).resolve().parent
+FRONTEND = BASE_DIR.parent / "frontend"
 DATABASE_PATH = BASE_DIR / "shop.db"
 
 app = Flask(__name__, static_folder=None)
@@ -37,22 +38,27 @@ def initialize_database():
 
 @app.get("/")
 def home():
-    return send_from_directory(BASE_DIR, "index.html")
+    return send_from_directory(FRONTEND, "index.html")
 
 
 @app.get("/register.html")
 def register_page():
-    return send_from_directory(BASE_DIR, "register.html")
+    return send_from_directory(FRONTEND, "register.html")
+
+
+@app.get("/images/<path:filename>")
+def images(filename):
+    return send_from_directory(BASE_DIR.parent / "images", filename)
 
 
 @app.get("/css/<path:filename>")
 def css_files(filename):
-    return send_from_directory(BASE_DIR / "css", filename)
+    return send_from_directory(FRONTEND / "css", filename)
 
 
 @app.get("/js/<path:filename>")
 def js_files(filename):
-    return send_from_directory(BASE_DIR / "js", filename)
+    return send_from_directory(FRONTEND / "js", filename)
 
 
 @app.get("/api/products")
@@ -110,6 +116,7 @@ def create_orders():
     order_ids = []
     try:
         with get_db() as connection:
+            connection.execute("BEGIN IMMEDIATE")
             user = connection.execute(
                 "SELECT id FROM users WHERE email = ?", (email,)
             ).fetchone()
