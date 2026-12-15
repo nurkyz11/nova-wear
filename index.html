@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="NOVA WEAR — considered everyday clothing.">
+  <title>NOVA WEAR — Everyday, elevated</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/shop-api.js" defer></script>
+</head>
+<body>
+  <div class="announcement">A little something for your everyday wardrobe <span>✳</span> Free delivery on orders over 5,000 KGS</div>
+  <header class="site-header">
+    <a class="wordmark" href="/">NOVA<span>WEAR</span><i>®</i></a>
+    <nav class="main-nav" aria-label="Main navigation"><a href="#collection">Shop</a><a href="#story">Our story</a><a href="#footer">Contact</a></nav>
+    <div class="header-actions"><a class="account-link" href="/register.html">Account</a><button class="cart-trigger" id="cart-open" aria-label="Open shopping bag">Bag <span id="cart-count">0</span></button><button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">☰</button></div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy"><p class="eyebrow">THE NEW EVERYDAY · DROP 01</p><h1>Wear what<br><em>moves you.</em></h1><p class="hero-description">Thoughtful essentials. Easy layers. Pieces that feel like you, every day.</p><a class="button button-dark" href="#collection">Explore the collection <span>↗</span></a><p class="hero-note">DESIGNED FOR REAL LIFE · NOVA WEAR</p></div>
+      <div class="hero-image"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1400&q=85" alt="Friends wearing modern everyday outfits"><div class="image-stamp">NEW<br>SEASON<br><b>01 / 26</b></div></div>
+    </section>
+    <section class="ticker" aria-label="Shop values"><span>GOOD FIT, GOOD FEEL</span><b>✳</b><span>MADE FOR YOUR EVERYDAY</span><b>✳</b><span>LESS BUT BETTER</span><b>✳</b><span>GOOD FIT, GOOD FEEL</span></section>
+    <section class="collection section-wrap" id="collection">
+      <div class="section-heading"><div><p class="eyebrow">CURATED FOR YOU</p><h2>The collection<span class="period">.</span></h2></div><p class="section-aside">Everyday pieces, chosen<br>to work together.</p></div>
+      <div class="filters" id="category-filters"><button class="filter active" data-category="All">All pieces</button><button class="filter" data-category="Tops">Tops</button><button class="filter" data-category="Bottoms">Bottoms</button><button class="filter" data-category="Outerwear">Outerwear</button><button class="filter" data-category="Accessories">Accessories</button></div>
+      <p class="status-line" id="shop-status" role="status">Loading the collection…</p>
+      <div class="product-grid" id="product-grid"></div>
+    </section>
+    <section class="story" id="story"><div class="story-image"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1200&q=85" alt="Minimal modern fashion editorial"></div><div class="story-copy"><p class="eyebrow">A NOTE FROM NOVA</p><h2>Style should feel<br><em>like yourself.</em></h2><p>We believe a good wardrobe starts with pieces you reach for again and again. NOVA WEAR brings together comfortable shapes, versatile colours and details that make getting dressed feel simple.</p><a href="#collection" class="text-link">Find your everyday pieces <span>↗</span></a></div></section>
+  </main>
+  <footer id="footer"><a class="wordmark footer-mark" href="/">NOVA<span>WEAR</span><i>®</i></a><p>Everyday, elevated.</p><div class="footer-bottom"><span>© 2026 NOVA WEAR — STUDENT SHOP PROJECT</span><a href="/register.html">Create an account ↗</a></div></footer>
+  <aside class="cart-panel" id="cart-panel" aria-label="Shopping bag" aria-hidden="true"><div class="cart-head"><h2>Your bag</h2><button id="cart-close" aria-label="Close bag">×</button></div><div id="cart-items" class="cart-items"><p class="empty-cart">Your bag is waiting for something good.</p></div><div class="cart-bottom"><div class="cart-total"><span>Subtotal</span><strong id="cart-total">0 KGS</strong></div><button id="checkout-button" class="button button-dark full-button">Place order <span>↗</span></button><p class="cart-hint">Register or sign in with your email before placing an order.</p></div></aside>
+  <div class="scrim" id="scrim"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body></html>
