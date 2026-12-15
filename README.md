@@ -35,7 +35,7 @@ Arrow labels and directions:
 
 **Screenshot:** `images/diagram.png` (add the actual Excalidraw export here).
 
-**My diagram in words:** The customer uses `index.html` or `register.html) in the Frontend. JavaScript in `js/shop-api.js` sends a request to `server.py`. The backend runs an SQL query in `shop.db`, receives rows from the database and sends a response back to the frontend.
+**My diagram in words:** The customer uses `index.html` or `register.html` in the Frontend. JavaScript in `js/shop-api.js` sends a request to `server.py`. The backend runs an SQL query in `shop.db`, receives rows from the database and sends a response back to the frontend.
 
 ## 3. Database
 
