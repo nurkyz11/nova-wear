@@ -78,7 +78,7 @@ def register():
 
     if len(full_name) < 2:
         return jsonify(error="Please enter your full name."), 400
-    if not re.fullmatch(r"[^@\\s]+@[^@\\s]+\\.[^@\\s]+", email):
+    if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email):
         return jsonify(error="Please enter a valid email address."), 400
     if len(password) < 8:
         return jsonify(error="Password must contain at least 8 characters."), 400
