@@ -32,7 +32,7 @@ class ShopApiTests(unittest.TestCase):
             self.assertEqual(page.status_code, 200)
         response = self.client.get("/api/products")
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(len(response.get_json()), 8)
+        self.assertEqual(len(response.get_json()), 50)
 
     def test_registration_stores_password_hash(self):
         response = self.register_test_user()
