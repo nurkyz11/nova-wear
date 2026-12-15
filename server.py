@@ -1,3 +1,4 @@
+from contextlib import contextmanager
 from pathlib import Path
 import re
 import sqlite3
@@ -11,11 +12,20 @@ DATABASE_PATH = BASE_DIR / "shop.db"
 app = Flask(__name__, static_folder=None)
 
 
+@contextmanager
 def get_db():
+    """Open a database connection and always commit/rollback and close it."""
     connection = sqlite3.connect(DATABASE_PATH)
     connection.row_factory = sqlite3.Row
     connection.execute("PRAGMA foreign_keys = ON")
-    return connection
+    try:
+        yield connection
+        connection.commit()
+    except Exception:
+        connection.rollback()
+        raise
+    finally:
+        connection.close()
 
 
 def initialize_database():
@@ -58,14 +68,17 @@ def products():
 
 @app.post("/api/register")
 def register():
-    data = request.get_json(silent=True) or {}
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify(error="Please send registration details."), 400
+
     full_name = str(data.get("full_name", "")).strip()
     email = str(data.get("email", "")).strip().lower()
     password = str(data.get("password", ""))
 
     if len(full_name) < 2:
         return jsonify(error="Please enter your full name."), 400
-    if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email):
+    if not re.fullmatch(r"[^@\\s]+@[^@\\s]+\\.[^@\\s]+", email):
         return jsonify(error="Please enter a valid email address."), 400
     if len(password) < 8:
         return jsonify(error="Password must contain at least 8 characters."), 400
@@ -85,10 +98,12 @@ def register():
 
 @app.post("/api/orders")
 def create_orders():
-    data = request.get_json(silent=True) or {}
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify(error="Please send valid order details."), 400
+
     email = str(data.get("email", "")).strip().lower()
     items = data.get("items", [])
-
     if not email or not isinstance(items, list) or not items:
         return jsonify(error="Enter your registered email and add at least one product."), 400
 
@@ -102,6 +117,8 @@ def create_orders():
                 return jsonify(error="No account found for that email. Please register first."), 404
 
             for item in items:
+                if not isinstance(item, dict):
+                    raise ValueError("Each order item must be an object.")
                 product_id = int(item.get("product_id", 0))
                 quantity = int(item.get("quantity", 0))
                 if quantity < 1 or quantity > 20:
@@ -124,7 +141,7 @@ def create_orders():
                     (quantity, product_id),
                 )
                 order_ids.append(cursor.lastrowid)
-    except (ValueError, TypeError):
+    except (ValueError, TypeError, AttributeError):
         return jsonify(error="Please check your order quantities and products."), 400
 
     return jsonify(message="Order saved successfully.", order_ids=order_ids), 201
@@ -132,10 +149,12 @@ def create_orders():
 
 @app.get("/api/health")
 def health():
+    with get_db() as connection:
+        connection.execute("SELECT 1").fetchone()
     return jsonify(status="ok", database="connected")
 
 
 if __name__ == "__main__":
     initialize_database()
     print("NOVA WEAR is running at http://127.0.0.1:5000")
-    app.run(debug=True, host="127.0.0.1", port=5000)
+    app.run(debug=False, host="127.0.0.1", port=5000)

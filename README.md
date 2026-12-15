@@ -1,6 +1,5 @@
 # NOVA WEAR — My Online Shop
 
-**Student code:** To be added  
 **My shop sells:** Everyday clothing and accessories.
 
 A responsive online clothing shop built for the Grade 10 ENG project. The project uses HTML, CSS and JavaScript for the frontend, Python (Flask) for the backend, and SQLite for data storage.
@@ -10,34 +9,45 @@ A responsive online clothing shop built for the Grade 10 ENG project. The projec
 | File | Part | What it does |
 |---|---|---|
 | `index.html` | Frontend | Displays the clothing collection and shopping interface. |
-| `css/style.css` | Frontend | Styles the shop and makes it responsive. |
-| `js/shop-api.js` | Frontend | Loads products and sends registration/order requests to the API. |
+| `css/style.css` | Frontend | Styles the shop and makes it responsive on phones and computers. |
+| `js/shop-api.js` | Frontend | Loads products and sends registration and order requests to the API. |
 | `register.html` | Frontend | Provides the customer registration form. |
 | `server.py` | Backend | Runs the Flask API, validates requests and communicates with SQLite. |
-| `database.sql` | Database | Creates the three tables and inserts the shop's own products. |
-| `shop.db` | Database | SQLite database created when the server starts. |
-| `images/diagram.png` | Diagram | Screenshot of the Frontend–Backend–Database flow made in Excalidraw. |
-| `images/database.png` | Database diagram | Screenshot of the three-table schema made in dbdiagram.io. |
+| `database.sql` | Database | Creates the three tables and inserts eight clothing products. |
+| `shop.db` | Database | Local SQLite database created when the server starts; it is not committed. |
+| `images/diagram.png` | Diagram | Excalidraw screenshot of the Frontend–Backend–Database flow. |
+| `images/database.png` | Database diagram | dbdiagram.io screenshot of the three related tables. |
 
 ## 2. Diagram
 
-The diagram will show three boxes: Frontend, Backend and Database, connected by four labelled arrows: request, SQL query, rows and response. The file names shown in the diagram will match this repository.
+The architecture diagram must contain exactly three main boxes and four labelled arrows:
 
-**Screenshot:** `images/diagram.png` (to be added after creating the diagram in Excalidraw).
+- **Frontend** — `index.html`, `register.html`, `css/style.css`, `js/shop-api.js`
+- **Backend** — `server.py`
+- **Database** — `shop.db`, created using `database.sql`
 
-**My diagram in words:** The customer uses `index.html` or `register.html` in the Frontend. JavaScript in `js/shop-api.js` sends a request to `server.py`. The backend runs an SQL query in `shop.db), receives rows from the database and sends a response back to the frontend.
+Arrow labels and directions:
+
+1. Frontend → Backend: **request**
+2. Backend → Database: **SQL query**
+3. Database → Backend: **rows**
+4. Backend → Frontend: **response**
+
+**Screenshot:** `images/diagram.png` (add the actual Excalidraw export here).
+
+**My diagram in words:** The customer uses `index.html` or `register.html) in the Frontend. JavaScript in `js/shop-api.js` sends a request to `server.py`. The backend runs an SQL query in `shop.db`, receives rows from the database and sends a response back to the frontend.
 
 ## 3. Database
 
-The database has three tables:
+The database has exactly three main tables:
 
-- **products** stores the clothing items, including name, category, size, price, stock and image.
+- **products** stores clothing items: name, category, description, price, sizes, stock and image. I added `available_sizes` as my own clothing-specific column so customers can see which sizes are available.
 - **users** stores registered customers and their password hashes.
 - **orders** stores which customer bought which product and the quantity.
 
-The `orders` table links to `users` and `products` using foreign keys. Each table has a primary key.
+The `orders` table connects to `users` and `products) through foreign keys. Every table has a primary key. The database also has indexes for the two order links.
 
-**Screenshot:** `images/database.png` (to be added after creating the schema in dbdiagram.io).
+**Screenshot:** `images/database.png` (add the actual dbdiagram.io export here).
 
 ### Database questions
 
@@ -52,18 +62,47 @@ The `orders` table links to `users` and `products` using foreign keys. Each tabl
 
 ## 4. SQL queries
 
-| Task | SQL query |
-|---|---|
-| Show all products | `SELECT * FROM products;` |
-| Show products cheaper than 3000 KGS | `SELECT * FROM products WHERE price < 3000 ORDER BY price;` |
-| Show products from cheap to expensive | `SELECT * FROM products ORDER BY price ASC;` |
-| Add a new user | `INSERT INTO users (full_name, email, password_hash) VALUES ('Aida Example', 'aida@example.com', 'demo_hash');` |
-| Show all orders of user 1 | `SELECT orders.id, products.name, orders.quantity, orders.created_at FROM orders JOIN products ON orders.product_id = products.id WHERE orders.user_id = 1;` |
+The following queries can be run in SQLite after the database has been initialized.
+
+**1. Show all products**
+```sql
+SELECT * FROM products;
+```
+
+**2. Show products cheaper than 3,000 KGS**
+```sql
+SELECT id, name, price
+FROM products
+WHERE price < 3000
+ORDER BY price ASC;
+```
+
+**3. Show products from cheapest to most expensive**
+```sql
+SELECT name, price
+FROM products
+ORDER BY price ASC;
+```
+
+**4. Show which products a customer ordered**
+```sql
+SELECT orders.id, users.full_name, products.name, orders.quantity
+FROM orders
+JOIN users ON orders.user_id = users.id
+JOIN products ON orders.product_id = products.id
+ORDER BY orders.id;
+```
+
+**Extra query — add a demonstration user** (for SQL practice only; the website uses secure password hashing):
+```sql
+INSERT INTO users (full_name, email, password_hash)
+VALUES ('Aida Example', 'aida@example.com', 'demo_hash');
+```
 
 ## 5. In my words
 
 1. **What does the frontend of my shop do?**  
-   The frontend is the part customers see. It displays NOVA WEAR products, prices and categories. Customers can browse the collection, add items to the cart and open the registration page.
+   The frontend is the part customers see. It displays NOVA WEAR products, prices and categories. Customers can browse the collection, add items to the bag and open the registration page.
 
 2. **What does the backend of my shop do?**  
    The backend is the part that works behind the website. The Python server receives requests, checks the data, reads or changes information in the database and returns a response.
@@ -71,23 +110,27 @@ The `orders` table links to `users` and `products` using foreign keys. Each tabl
 3. **Why does my shop need a database?**  
    The database keeps product information, customer accounts and orders in an organised way. The shop can load products from it instead of keeping all product data only in the webpage.
 
-4. **What happens when a user clicks "Register"? Write the steps.**  
+4. **What happens when a user clicks Register? Write the steps.**  
    The browser checks the form fields. JavaScript sends the name, email and password to the registration API. The backend validates the information, hashes the password and saves the new user in the `users` table. The server then sends a success or error message to the page.
 
 5. **What was the most difficult part? How did I solve it?**  
-   The most difficult part was understanding how the frontend, backend and database communicate. I solved it by separating the project into three parts and following the request, SQL query, rows and response steps. I will update this answer with the real challenge I meet while testing the project.
+   A possible challenge is understanding how the frontend, backend and database communicate. I can explain it by following the four stages in my diagram: request, SQL query, rows and response. I will personalise this answer after I finish testing the project.
 
 ## Bonus features
 
-- A working Flask server that loads products from SQLite.
-- Customer registration with password hashing and duplicate-email checking.
-- A shopping cart with quantity controls and a checkout action that saves orders in the database.
+- A Flask server loads product data from SQLite.
+- Registration validates details, hashes passwords and checks duplicate email addresses.
+- The shopping bag supports adding, removing and changing quantities.
+- Checkout saves orders, checks available stock and decreases stock after a successful order.
+- A health-check API confirms that the database connection works.
 
 ## How to run
 
 1. Install Python 3.
-2. Install Flask: `python -m pip install flask`.
-3. Run `python server.py`.
+2. Install dependencies: `python -m pip install -r requirements.txt`.
+3. Start the server: `python server.py`.
 4. Open `http://127.0.0.1:5000` in your browser.
 
-> This project is a learning project. Use only test customer details. Never publish real passwords or personal information.
+Run automated tests with `python -m unittest discover -s tests`.
+
+> This is a student demonstration project, not a real payment service. Use test customer details and never publish real passwords or personal information.
