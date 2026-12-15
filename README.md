@@ -21,7 +21,7 @@ The two local diagrams were rendered with Graphviz from the DOT files in `diagra
 | `frontend/js/shop-api.js` | Frontend | Loads products and sends registration and order requests to the API. |
 | `frontend/register.html` | Frontend | Provides the customer registration form. |
 | `backend/server.py` | Backend | Runs the Flask API, validates requests and communicates with SQLite. |
-| `backend/database.sql` | Database | Creates the three tables and inserts eight clothing products. |
+| `backend/database.sql` | Database | Creates the three tables and inserts 50 products. |
 | `backend/shop.db` | Database | Local SQLite database created when the server starts; it is not committed. |
 | `images/diagram.png` | Diagram | Excalidraw screenshot of the Frontend–Backend–Database flow. |
 | `images/database.png` | Database diagram | dbdiagram.io screenshot of the three related tables. |

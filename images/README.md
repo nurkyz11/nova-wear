@@ -20,3 +20,7 @@ These two PNG screenshots are intentionally not fabricated. Add the actual scree
 - [bag](https://images.unsplash.com/photo-1590874103328-eac38a683ce7)
 - [campaign](https://images.unsplash.com/photo-1529139574466-a303027c1d8b)
 - [story](https://images.unsplash.com/photo-1539109136881-3be0616acf4b)
+
+## Additional catalog
+
+Product names, descriptions and thumbnails from [DummyJSON](https://dummyjson.com/products). Filenames in catalog/ use the source product ID. Prices in KGS, sizes and stock are demonstration values.
