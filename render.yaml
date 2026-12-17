@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: nova-wear
+    runtime: python
+    plan: free
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: 'cd backend && python -c "from server import initialize_database; initialize_database()" && gunicorn --bind 0.0.0.0:$PORT server:app'
+    healthCheckPath: /api/health
