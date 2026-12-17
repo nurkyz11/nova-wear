@@ -27,6 +27,6 @@ Open `http://127.0.0.1:5000`.
 - [x] An order is saved in `orders` and stock decreases in `products`.
 - [x] The health endpoint returns a successful response at `/api/health`.
 - [x] Render local architecture and schema diagrams and capture desktop and mobile previews.
-- [ ] The Excalidraw and dbdiagram.io screenshots are saved in `images/`.
+- [x] The Excalidraw and dbdiagram.io screenshots are saved in `images/`.
 
 Use test information only. The checkout is a classroom demonstration, not a real payment system.
