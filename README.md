@@ -8,9 +8,9 @@ See the [project checklist](docs/testing-checklist.md). Photos are served locall
 
 ![Desktop storefront](images/desktop.jpg)
 
-[Mobile preview](images/mobile.jpg) · [Architecture](images/architecture.png) · [Database relationships](images/schema.png)
+[Mobile preview](images/mobile.jpg) · [Architecture](images/architecture.png) · [Database relationships](images/schema.png) · [Excalidraw](images/diagram.png) · [dbdiagram.io](images/database.png)
 
-The two local diagrams were rendered with Graphviz from the DOT files in `diagrams/`. The assignment also asks for separate screenshots from Excalidraw and dbdiagram.io.
+The two local diagrams were rendered with Graphviz from the DOT files in `diagrams/`. The assignment screenshots exported from Excalidraw and dbdiagram.io are saved as `images/diagram.png` and `images/database.png`.
 
 ## 1. My files
 
@@ -24,6 +24,7 @@ The two local diagrams were rendered with Graphviz from the DOT files in `diagra
 | `backend/database.sql` | Database | Creates the three tables and inserts 50 products. |
 | `backend/shop.db` | Database | Local SQLite database created when the server starts; it is not committed. |
 | `images/diagram.png` | Diagram | Excalidraw screenshot of the Frontend–Backend–Database flow. |
+| `images/database.png` | Diagram | dbdiagram.io screenshot of the three related database tables. |
 | [SQLite schema](diagrams/nova-wear.sql) | Database | Creates the tables and indexes without sample data. |
 
 ## 2. Diagram
@@ -61,7 +62,7 @@ The `orders` table connects to `users` and `products` through foreign keys. Ever
 
 **PK** means primary key, **FK** means foreign key, and **UQ** marks the unique email address. Each row in `orders` records one product and its quantity. A bag with three different products creates three rows.
 
-[SQLite schema](diagrams/nova-wear.sql) · [Diagram source](diagrams/schema.dot) · [Schema with 50 products](backend/database.sql)
+[SQLite schema](diagrams/nova-wear.sql) · [Diagram source](diagrams/schema.dot) · [Schema with 62 products](backend/database.sql)
 
 To create an empty database from the repository root, run the following command with the SQLite CLI installed.
 
