@@ -177,7 +177,7 @@ VALUES ('Aida Example', 'aida@example.com', 'demo_hash');
    The browser checks the form fields. JavaScript sends the name, email and password to the registration API. The backend validates the information, hashes the password and saves the new user in the `users` table. The server then sends a success or error message to the page.
 
 5. **What was the most difficult part? How did I solve it?**  
-   The hardest part for me was connecting all the parts of the website. At first I didnt really understand how the frontend, backend and database works together. I tried different things and slowly understand it better. I also had some problems but after testing it many times the website started working better.
+   The hardest part was connecting all parts of my website. At first it was hard to understand how they work together. I made some mistakes, but I kept trying. After some time, I understood it better and made my website work.
 
 ## Bonus features
 
