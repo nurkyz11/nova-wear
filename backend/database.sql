@@ -86,3 +86,21 @@ VALUES
 (48, 'Longines Master Collection', 'Accessories', 'The Longines Master Collection is an elegant and refined watch known for its precision and craftsmanship. With a timeless design, it''s a symbol of luxury and sophistication.', 9900, 'ONE SIZE', 12, '/images/catalog/94.webp', 'NEW'),
 (49, 'IWC Ingenieur Automatic Steel', 'Accessories', 'The IWC Ingenieur Automatic Steel watch is a durable and sophisticated timepiece. With a stainless steel case and automatic movement, it combines precision and style for watch enthusiasts.', 9900, 'ONE SIZE', 12, '/images/catalog/190.webp', 'NEW'),
 (50, 'Watch Gold for Women', 'Accessories', 'The Gold Women''s Watch is a stunning accessory that combines luxury and style. Featuring a gold-plated case and a chic design, it adds a touch of glamour to any outfit.', 9900, 'ONE SIZE', 12, '/images/catalog/193.webp', 'NEW');
+
+-- Additional NOVA WEAR arrivals (51–62).
+-- INSERT OR IGNORE keeps database initialization safe to repeat.
+INSERT OR IGNORE INTO products
+(id, name, category, description, price, available_sizes, stock, image_url, badge)
+VALUES
+(51, 'Blue Check Overshirt', 'Tops', 'A relaxed blue check shirt that works well layered over a simple tee.', 2650, 'S, M, L, XL', 10, '/images/catalog/83.webp', 'NEW ARRIVAL'),
+(52, 'Midnight Graphic Tee', 'Tops', 'A dark graphic tee with an easy everyday fit and a clean streetwear feel.', 2150, 'XS, S, M, L, XL', 16, '/images/catalog/84.webp', 'NEW ARRIVAL'),
+(53, 'Weekend Plaid Shirt', 'Tops', 'A classic plaid shirt with a comfortable cut for casual days and easy layering.', 2950, 'S, M, L, XL', 12, '/images/catalog/85.webp', 'NEW ARRIVAL'),
+(54, 'Summer Short-Sleeve Shirt', 'Tops', 'A lightweight short-sleeve shirt for warm days and relaxed outfits.', 1850, 'XS, S, M, L, XL', 14, '/images/catalog/86.webp', 'LIGHTWEIGHT'),
+(55, 'Everyday Check Shirt', 'Tops', 'A versatile checked shirt that pairs easily with denim and tailored trousers.', 2450, 'S, M, L, XL', 11, '/images/catalog/87.webp', 'EVERYDAY'),
+(56, 'Retro Runner Sneakers', 'Shoes', 'Retro-inspired trainers designed for comfortable everyday styling.', 6950, '36, 37, 38, 39, 40, 41, 42', 9, '/images/catalog/90.webp', 'NEW ARRIVAL'),
+(57, 'Court Sport Sneakers', 'Shoes', 'A sporty sneaker with a clean profile for casual outfits and daily wear.', 7350, '36, 37, 38, 39, 40, 41, 42', 8, '/images/catalog/91.webp', 'BESTSELLER'),
+(58, 'Sky Blue Day Dress', 'Dresses', 'A fresh blue dress with a comfortable silhouette for daytime plans.', 2850, 'XS, S, M, L, XL', 10, '/images/catalog/162.webp', 'NEW ARRIVAL'),
+(59, 'Soft Grey Dress', 'Dresses', 'A simple grey dress that can be styled casually or dressed up with accessories.', 3100, 'XS, S, M, L, XL', 8, '/images/catalog/164.webp', 'EASY STYLE'),
+(60, 'Classic Black Evening Dress', 'Dresses', 'An elegant black dress with a timeless look for special occasions.', 8900, 'XS, S, M, L, XL', 6, '/images/catalog/177.webp', 'OCCASION'),
+(61, 'Blue Everyday Shoulder Bag', 'Accessories', 'A practical shoulder bag with room for everyday essentials and a clean shape.', 4250, 'ONE SIZE', 10, '/images/catalog/172.webp', 'NEW ARRIVAL'),
+(62, 'Gold-Tone Classic Watch', 'Accessories', 'A gold-tone watch with a polished look that adds a refined finishing touch.', 7900, 'ONE SIZE', 7, '/images/catalog/193.webp', 'NEW ARRIVAL');
